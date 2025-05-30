@@ -41,16 +41,19 @@ tests/                   # юнит-тесты (unittest, без внешних 
 pip install -r requirements.txt
 
 # Часть 1: интерактивные демо сетей с ручными весами
-python experiments/credit_scoring_demo.py
-python experiments/antifraud_demo.py
+python -m experiments.credit_scoring_demo
+python -m experiments.antifraud_demo
 
 # Часть 2: обучение регрессоров градиентным спуском
-python experiments/train_sum_regressor.py
-python experiments/train_diff_regressor.py
+python -m experiments.train_sum_regressor
+python -m experiments.train_diff_regressor
 
 # Тесты
 python -m unittest discover -s tests
 ```
+
+Скрипты запускаются как модули из корня проекта, чтобы пакет `fcn`
+оказывался в пути импорта.
 
 ## Часть 1: интерпретация весов
 
