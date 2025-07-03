@@ -7,7 +7,7 @@
 
 import torch
 
-from fcn.activation import apply_step, step
+from fcn.manual.core import predict
 
 
 def build_analysts():
@@ -32,15 +32,4 @@ def forward(features):
     Возвращает (h_raw, h, y_raw, y).
     """
     W_hidden, W_out, b_hidden, b_out = build_analysts()
-
-    x = torch.tensor(features)
-
-    # Скрытый слой (два "аналитика" оценивают заявку)
-    h_raw = torch.mv(W_hidden, x) + b_hidden
-    h = apply_step(h_raw)
-
-    # Выходной слой (финальное решение на основе мнений аналитиков)
-    y_raw = torch.dot(W_out, h) + b_out
-    y = step(y_raw)
-
-    return h_raw, h, y_raw, y
+    return predict(W_hidden, W_out, b_hidden, b_out, features)
