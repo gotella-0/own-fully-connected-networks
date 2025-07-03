@@ -1,7 +1,8 @@
-"""Отрисовка схемы нейросети с подписанными весами связей."""
+"""Отрисовка схемы нейросети с подписанными весами связей.
 
-import networkx as nx
-import matplotlib.pyplot as plt
+Matplotlib и networkx загружаются лениво, чтобы пакет оставался
+импортируемым и без установленных опциональных библиотек.
+"""
 
 
 def draw_antifraud_net_with_weights_ru(filename="antifraud_scheme_weights.png"):
@@ -14,6 +15,14 @@ def draw_antifraud_net_with_weights_ru(filename="antifraud_scheme_weights.png"):
     Положительные веса - красным (штраф), отрицательные - синим (доверие).
     Толщина ребра зависит от абсолютного значения веса.
     """
+    try:
+        import networkx as nx
+        import matplotlib.pyplot as plt
+    except ImportError as exc:
+        raise ImportError(
+            "Для отрисовки схемы нужны библиотеки matplotlib и networkx."
+        ) from exc
+
     G = nx.DiGraph()
 
     # Слои и подписи узлов
