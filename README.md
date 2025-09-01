@@ -43,6 +43,10 @@ pip install -r requirements.txt
 # Часть 1: интерактивные демо сетей с ручными весами
 python -m experiments.credit_scoring_demo
 python -m experiments.antifraud_demo
+```
+
+Демо-скрипты части 1 запрашивают параметры с клавиатуры: введите
+нормализованные значения от 0.0 до 1.0 по подсказкам на экране.
 
 # Часть 2: обучение регрессоров градиентным спуском
 python -m experiments.train_sum_regressor
