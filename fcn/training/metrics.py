@@ -20,7 +20,11 @@ def evaluate(pred, y):
 
         ss_res = torch.sum((y - pred) ** 2)
         ss_tot = torch.sum((y - torch.mean(y)) ** 2)
-        r2 = (1 - ss_res / ss_tot).item()
+        if ss_tot.item() == 0.0:
+            # У константных целевых значений дисперсия нулевая: R^2 не определён.
+            r2 = 1.0 if ss_res.item() == 0.0 else float("nan")
+        else:
+            r2 = (1 - ss_res / ss_tot).item()
 
     return {
         "MSE": mse,
