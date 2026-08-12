@@ -54,6 +54,8 @@ python -m experiments.train_sum_regressor
 python -m experiments.train_diff_regressor
 
 # Тесты
+
+```bash
 python -m unittest discover -s tests
 ```
 
